@@ -1,0 +1,66 @@
+
+/* Events Grid */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem 4rem;
+}
+
+.event-card {
+    position: relative;
+    height: 250px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* border: 1px solid var(--border-color); Removed to fix edge issue */
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.event-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.1) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.event-card:hover .event-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+.event-overlay h3 {
+    font-size: 1.5rem;
+    color: #ffffff; /* Always white on image */
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.event-overlay p {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    max-height: 0;
+}
+
+.event-card:hover .event-overlay p {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 100px; /* Allow expansion */
+}

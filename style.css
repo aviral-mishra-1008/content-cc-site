@@ -1,0 +1,310 @@
+/* Variables & Reset */
+:root {
+    /* Dark Theme (Default) */
+    --bg-black: #050202;
+    --bg-gradient: radial-gradient(circle at top, #2b0e0e 0%, #050202 70%);
+    --accent-gold: #f5c553;
+    --text-white: #ffffff;
+    --text-grey: #a0a0a0;
+    --card-bg: #110808;
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.light-theme {
+    /* Light Theme Overrides */
+    --bg-black: #eeeeee;      /* Off-white */
+    --bg-gradient: #fcfcfc;   /* No gradient in light mode */
+    --accent-gold: #0056b3;   /* Blue text replacing gold */
+    --text-white: #000000;    /* Black text replacing white */
+    --text-grey: #444444;     /* Darker grey */
+    --card-bg: #ffffff;
+    --border-color: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    font-family: 'Inter', sans-serif; /* Back to original font */
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Navbar Styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: var(--bg-black);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-logo {
+    height: 55px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.8rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-grey);
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--text-white);
+}
+
+/* Theme icon color */
+#theme-toggle {
+    color: var(--accent-gold);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: var(--bg-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+}
+
+.badge {
+    border: 1px solid var(--border-color);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-grey);
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 5rem); /* Keeps the main title large */
+    margin-bottom: 0.2rem;            /* Reduced gap significantly */
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.hero h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem); /* Bigger than before, but smaller than h1 */
+    margin-top: 0;                         /* Removes the top gap */
+    margin-bottom: 1rem;                   /* Space before the tagline */
+    font-weight: 700;
+    color: var(--text-white);              /* Ensures it's bright */
+    letter-spacing: -0.02em;               /* Tighter professional look */
+}
+
+.hero .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-grey);
+    margin-top: 0.5rem;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: 0 auto 2.5rem;
+    color: var(--text-grey);
+}
+
+.btn-join {
+    background: var(--accent-gold);
+    color: var(--bg-black); /* Text black on gold, white on blue */
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Ensure white text on blue button in light mode */
+body.light-theme .btn-join {
+    color: #ffffff;
+}
+
+.btn-blog {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-white);
+    padding: 12px 28px;
+    border-radius: 6px;
+    margin-left: 12px;
+    cursor: pointer;
+}
+
+/* Section Templates */
+.section {
+    padding: 4rem 10%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    color: var(--text-grey);
+    margin-bottom: 3rem;
+}
+
+/* Offer Cards */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.offer-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.offer-card i {
+    color: var(--accent-gold);
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+    display: block;
+}
+
+.offer-card h3 {
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    color: var(--text-white);
+}
+
+.offer-card p {
+    color: var(--text-grey);
+    font-size: 0.9rem;
+}
+
+/* Stats Section */
+.stats {
+    padding-bottom: 2rem;
+}
+
+.stats-title {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    color: var(--text-grey);
+}
+
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.stat-placeholder {
+    width: 140px;
+    height: 45px;
+    background: #73552a; 
+    border-radius: 6px;
+}
+
+/* Experience Section (Centering fix) */
+.experience {
+    padding: 4rem 10%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.experience h3 {
+    font-size: 2.2rem;
+    color: var(--text-white);
+    margin-bottom: 0.5rem;
+}
+
+.experience p {
+    color: var(--text-grey);
+}
+
+/* Testimonials */
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.test-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.stars {
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    background: var(--accent-gold);
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.user-info h4 { font-size: 0.95rem; color: var(--text-white); }
+.user-info span { font-size: 0.75rem; color: var(--text-grey); }
+
+/* Footer CTA */
+.final-cta {
+    background: var(--bg-gradient);
+    padding: 8rem 10%;
+    text-align: center;
+}
+
+.final-cta h2 {
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+}
+
+.final-cta p {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    color: var(--text-grey);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.5rem; }
+    .navbar { padding: 1rem 2rem; }
+    .hero-btns { display: flex; flex-direction: column; gap: 10px; }
+    .btn-blog { margin-left: 0; }
+}
